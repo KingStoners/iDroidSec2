@@ -1,0 +1,25 @@
+
+name: iDroidSec
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  iDroidSec:
+    type: application
+    platform: iOS
+
+    sources:
+      - path: iDroidSec
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.idroidsec
+        PRODUCT_NAME: iDroidSec
+        INFOPLIST_KEY_CFBundleDisplayName: iDroidSec
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "iDroidSec uses your local network for authorised network diagnostics."
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
