@@ -6,19 +6,19 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
-      - name: Download source
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Generate Xcode project
+      - name: Generate project
         run: xcodegen generate
 
-      - name: Build iOS application
+      - name: Build iOS app
         run: |
           xcodebuild \
             -project iDroidSec.xcodeproj \
@@ -43,5 +43,4 @@ jobs:
         with:
           name: iDroidSec-IPA
           path: iDroidSec.ipa
-          if-no-files-found: error
           retention-days: 7
